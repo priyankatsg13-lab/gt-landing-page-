@@ -1,0 +1,2508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxy Toyota Lajpat Nagar - Premium Toyota Dealership</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f1f3f5;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Colors & Theme */
+        :root {
+            --toyota-red: #c1272d;
+            --slate-900: #0f172a;
+            --slate-950: #020617;
+            --slate-500: #64748b;
+            --slate-400: #94a3b8;
+            --slate-300: #cbd5e1;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --slate-50: #f8fafc;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 1rem;
+            left: 0;
+            width: 100%;
+            z-index: 50;
+            transition: all 0.5s ease;
+        }
+
+        nav.scrolled {
+            top: 0;
+        }
+
+        .navbar-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            transition: all 0.5s ease;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        nav.scrolled .navbar-content {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-logo img {
+            height: 1.5rem;
+        }
+
+        .navbar-links {
+            display: none;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 1024px) {
+            .navbar-links {
+                display: flex;
+            }
+        }
+
+        .navbar-links a {
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.125rem;
+            color: rgba(15, 23, 42, 0.6);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-links a:hover {
+            color: var(--toyota-red);
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .navbar-helpdesk {
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--slate-900);
+        }
+
+        @media (min-width: 640px) {
+            .navbar-helpdesk {
+                display: flex;
+            }
+        }
+
+        .navbar-helpdesk-icon {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 9999px;
+            background: var(--slate-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+
+        .navbar-helpdesk-text {
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.125rem;
+        }
+
+        .btn-contact {
+            background: var(--toyota-red);
+            color: white;
+            padding: 0.625rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 900;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.125rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(193, 39, 45, 0.2);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-contact:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-contact:active {
+            transform: scale(0.95);
+        }
+
+        /* Hero Section */
+        main {
+            padding-top: 4rem;
+        }
+
+        .hero {
+            position: relative;
+            padding: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .hero-card {
+            background: white;
+            border-radius: 3rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border: 1px solid white;
+            overflow: hidden;
+        }
+
+        .hero-header {
+            position: relative;
+            z-index: 20;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .hero-header {
+                padding: 4rem;
+            }
+        }
+
+        .hero-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--slate-100);
+            padding: 0.25rem 1rem;
+            border-radius: 9999px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-badge-dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 50%;
+            background: var(--toyota-red);
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero-badge-text {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--slate-500);
+        }
+
+        .hero-title {
+            font-size: 2.25rem;
+            font-weight: 900;
+            color: var(--slate-900);
+            margin-bottom: 1.5rem;
+            line-height: 1;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+        }
+
+        @media (min-width: 768px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+        }
+
+        .hero-title-highlight {
+            color: var(--toyota-red);
+        }
+
+        .hero-subtitle {
+            max-width: 28rem;
+            color: var(--slate-500);
+            font-weight: 500;
+            font-size: 0.875rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (min-width: 640px) {
+            .hero-buttons {
+                flex-direction: row;
+            }
+        }
+
+        .btn-primary {
+            background: var(--slate-900);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 9999px;
+            font-weight: 900;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.125rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: var(--toyota-red);
+            transform: translateY(-0.25rem);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--slate-900);
+            border: 1px solid var(--slate-200);
+            padding: 1rem 2.5rem;
+            border-radius: 9999px;
+            font-weight: 900;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.125rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: var(--slate-50);
+        }
+
+        .hero-image {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 21 / 9;
+            padding: 1rem 1rem 2rem;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        @media (min-width: 768px) {
+            .hero-image {
+                aspect-ratio: 3 / 1;
+            }
+        }
+
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            bottom: 0;
+            height: 50%;
+            background: linear-gradient(to top, white, transparent);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            z-index: 0;
+            transition: transform 0.7s ease;
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.02);
+        }
+
+        .hero-features {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            display: none;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 1rem;
+            border-radius: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            z-index: 20;
+        }
+
+        @media (min-width: 768px) {
+            .hero-features {
+                display: flex;
+            }
+        }
+
+        .hero-avatars {
+            display: flex;
+            gap: -0.75rem;
+        }
+
+        .hero-avatar {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            border: 2px solid white;
+            background: var(--slate-200);
+            overflow: hidden;
+            margin-left: -0.75rem;
+        }
+
+        .hero-avatar:first-child {
+            margin-left: 0;
+        }
+
+        .hero-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-rating {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .hero-rating-label {
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--slate-400);
+            line-height: 1;
+            margin-bottom: 0.25rem;
+        }
+
+        .hero-rating-stars {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.875rem;
+            color: #fbbf24;
+        }
+
+        .hero-rating-score {
+            color: var(--slate-900);
+            font-weight: 900;
+            margin-left: 0.5rem;
+        }
+
+        /* Models Section */
+        .models-section {
+            padding: 3rem 1rem;
+        }
+
+        .models-header {
+            margin-bottom: 3rem;
+        }
+
+        .models-header-content {
+            background: white;
+            border-radius: 3rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid white;
+        }
+
+        @media (min-width: 768px) {
+            .models-header-content {
+                padding: 3rem;
+            }
+        }
+
+        .models-header-top {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .models-header-top {
+                flex-direction: row;
+                align-items: flex-end;
+                justify-content: space-between;
+            }
+        }
+
+        .models-title-section {
+            max-width: 28rem;
+        }
+
+        .models-title {
+            font-size: 1.875rem;
+            font-weight: 900;
+            color: var(--slate-900);
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        @media (min-width: 768px) {
+            .models-title {
+                font-size: 3rem;
+            }
+        }
+
+        .models-subtitle {
+            color: var(--slate-500);
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        .models-filters {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .filter-btn {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.625rem;
+            background: var(--slate-50);
+            border: 1px solid var(--slate-100);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--slate-400);
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            background: var(--slate-100);
+        }
+
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        @media (min-width: 1024px) {
+            .models-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        .model-card {
+            background: white;
+            border-radius: 2rem;
+            border: 1px solid var(--slate-100);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.5s ease;
+        }
+
+        .model-card:hover {
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .model-image-container {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            background: var(--slate-50);
+        }
+
+        .model-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .model-card:hover .model-image-container img {
+            transform: scale(1.1);
+        }
+
+        .model-image-actions {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .model-category-badge {
+            background: rgba(15, 23, 42, 0.1);
+            backdrop-filter: blur(6px);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.5rem;
+            font-size: 8px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--slate-900);
+        }
+
+        .model-360-btn {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            padding: 0.5rem;
+            border-radius: 9999px;
+            color: var(--toyota-red);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .model-360-btn:hover {
+            background: var(--toyota-red);
+            color: white;
+            transform: rotate(12deg);
+        }
+
+        .model-info {
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        @media (min-width: 768px) {
+            .model-info {
+                padding: 1.5rem;
+            }
+        }
+
+        .model-name {
+            font-size: 0.875rem;
+            font-weight: 900;
+            color: var(--slate-900);
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.01em;
+            transition: color 0.3s ease;
+        }
+
+        @media (min-width: 768px) {
+            .model-name {
+                font-size: 1.125rem;
+            }
+        }
+
+        .model-card:hover .model-name {
+            color: var(--toyota-red);
+        }
+
+        .model-price {
+            color: var(--toyota-red);
+            font-weight: 800;
+            font-size: 12px;
+        }
+
+        @media (min-width: 768px) {
+            .model-price {
+                font-size: 1rem;
+            }
+        }
+
+        .model-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: auto;
+        }
+
+        .btn-learn-more {
+            flex: 1;
+            background: var(--slate-50);
+            color: var(--slate-900);
+            padding: 0.75rem;
+            border-radius: 1rem;
+            font-weight: 900;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.125rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-learn-more:hover {
+            background: var(--toyota-red);
+            color: white;
+        }
+
+        .btn-vr {
+            width: 3rem;
+            background: var(--slate-900);
+            color: white;
+            border: none;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-vr:hover {
+            background: var(--toyota-red);
+        }
+
+        /* Why Choose Us Section */
+        .why-section {
+            padding: 3rem 1rem;
+        }
+
+        .why-card {
+            background: var(--slate-900);
+            border-radius: 3rem;
+            padding: 2.5rem 1rem;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (min-width: 768px) {
+            .why-card {
+                padding: 4rem;
+            }
+        }
+
+        .why-gradient {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 16rem;
+            height: 16rem;
+            background: var(--toyota-red);
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.2;
+            transform: translate(50%, -50%);
+            pointer-events: none;
+        }
+
+        .why-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .why-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        .why-left {
+            text-align: left;
+        }
+
+        .why-title {
+            font-size: 2rem;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            line-height: 1;
+        }
+
+        @media (min-width: 768px) {
+            .why-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        .why-title-highlight {
+            color: var(--toyota-red);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .why-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .why-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .why-item-icon {
+            font-size: 1.25rem;
+            color: var(--toyota-red);
+            margin-bottom: 1rem;
+        }
+
+        .why-item-title {
+            color: white;
+            font-size: 1.125rem;
+            font-weight: 900;
+            line-height: 1.25;
+            margin-bottom: 0.25rem;
+        }
+
+        .why-item-subtitle {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.125rem;
+        }
+
+        .why-right {
+            background: white;
+            border-radius: 3rem;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (min-width: 768px) {
+            .why-right {
+                padding: 3rem;
+            }
+        }
+
+        .why-right-title {
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+        }
+
+        .why-right-text {
+            color: var(--slate-500);
+            font-weight: 500;
+            font-size: 0.875rem;
+            margin-bottom: 2rem;
+        }
+
+        .quick-connect-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--slate-100);
+            padding: 1.25rem;
+            border-radius: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            color: var(--slate-900);
+        }
+
+        .quick-connect-link:hover {
+            background: var(--toyota-red);
+            color: white;
+        }
+
+        .quick-connect-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .quick-connect-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.5rem;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--toyota-red);
+            transition: all 0.3s ease;
+        }
+
+        .quick-connect-link:hover .quick-connect-icon {
+            transform: scale(1.1);
+        }
+
+        .quick-connect-text {
+            font-weight: 900;
+            font-size: 1.125rem;
+        }
+
+        .quick-connect-arrow {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .quick-connect-link:hover .quick-connect-arrow {
+            opacity: 1;
+        }
+
+        /* Experience Section */
+        .experience-section {
+            padding: 3rem 1rem;
+        }
+
+        .experience-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        @media (min-width: 1024px) {
+            .experience-container {
+                flex-direction: row;
+                gap: 2rem;
+            }
+        }
+
+        .experience-left {
+            flex: 0 0 33.333%;
+            background: white;
+            border-radius: 3rem;
+            padding: 2.5rem;
+            border: 1px solid white;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .experience-label {
+            color: var(--toyota-red);
+            font-weight: 900;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.125rem;
+            margin-bottom: 1rem;
+        }
+
+        .experience-title {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--slate-900);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            line-height: 1;
+        }
+
+        @media (min-width: 768px) {
+            .experience-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        .experience-title-light {
+            color: var(--slate-400);
+        }
+
+        .experience-text {
+            color: var(--slate-500);
+            font-weight: 500;
+            font-size: 0.875rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .experience-feature {
+            background: var(--slate-50);
+            padding: 1.5rem;
+            border-radius: 2rem;
+            border: 1px solid var(--slate-100);
+            margin-bottom: 2rem;
+        }
+
+        .experience-feature-inner {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .experience-feature-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--toyota-red);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .experience-feature-text {
+            flex: 1;
+        }
+
+        .experience-feature-title {
+            font-weight: 900;
+            color: var(--slate-900);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+        }
+
+        .experience-feature-subtitle {
+            font-size: 10px;
+            color: var(--slate-400);
+            font-weight: 700;
+        }
+
+        .experience-right {
+            flex: 0 0 66.666%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .experience-image-large {
+            background: white;
+            border-radius: 3rem;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border: 1px solid white;
+            position: relative;
+        }
+
+        .experience-image-large img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: filter 0.7s ease;
+        }
+
+        .experience-image-large:hover img {
+            filter: grayscale(0%);
+        }
+
+        .experience-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.8), transparent);
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            color: white;
+        }
+
+        .experience-overlay-title {
+            font-weight: 900;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+        }
+
+        .experience-overlay-subtitle {
+            font-size: 12px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+        }
+
+        .experience-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .experience-box {
+            background: var(--toyota-red);
+            border-radius: 3rem;
+            padding: 2.5rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            flex: 1;
+        }
+
+        .experience-box-icon {
+            position: absolute;
+            bottom: -2.5rem;
+            right: -2.5rem;
+            font-size: 6rem;
+            opacity: 0.1;
+        }
+
+        .experience-box-title {
+            font-size: 1.875rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-box-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.125rem;
+        }
+
+        .experience-box-dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 50%;
+            background: white;
+        }
+
+        .experience-video-box {
+            background: var(--slate-900);
+            border-radius: 3rem;
+            overflow: hidden;
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .experience-video-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.5;
+        }
+
+        .experience-play-btn {
+            position: absolute;
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--slate-900);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .experience-play-btn i {
+            margin-left: 0.25rem;
+        }
+
+        /* Enquiry Section */
+        .enquiry-section {
+            padding: 3rem 1rem;
+        }
+
+        .enquiry-card {
+            background: white;
+            border-radius: 3rem;
+            padding: 2rem;
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.1);
+            border: 1px solid white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (min-width: 768px) {
+            .enquiry-card {
+                padding: 4rem;
+            }
+        }
+
+        .enquiry-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0.5rem;
+            height: 100%;
+            background: var(--toyota-red);
+        }
+
+        .enquiry-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .enquiry-grid {
+                grid-template-columns: 2fr 3fr;
+            }
+        }
+
+        .enquiry-label {
+            color: var(--toyota-red);
+            font-weight: 900;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .enquiry-title {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--slate-900);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            line-height: 1;
+        }
+
+        @media (min-width: 768px) {
+            .enquiry-title {
+                font-size: 3rem;
+            }
+        }
+
+        .enquiry-title-highlight {
+            -webkit-text-stroke: 1px var(--slate-900);
+            color: transparent;
+        }
+
+        .enquiry-text {
+            color: var(--slate-500);
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+
+        .enquiry-benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .enquiry-benefit {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .enquiry-benefit-check {
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            background: rgba(193, 39, 45, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--toyota-red);
+            font-size: 10px;
+        }
+
+        .enquiry-benefit-text {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: var(--slate-700);
+        }
+
+        .enquiry-form-container {
+            background: var(--slate-50);
+            padding: 1.5rem;
+            border-radius: 2.5rem;
+            border: 1px solid var(--slate-100);
+        }
+
+        @media (min-width: 768px) {
+            .enquiry-form-container {
+                padding: 2.5rem;
+            }
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .form-label {
+            display: block;
+            font-size: 10px;
+            font-weight: 900;
+            color: var(--slate-400);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            margin-left: 0.25rem;
+            letter-spacing: 0.125rem;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 0.875rem 1.5rem;
+            background: white;
+            border: 1px solid var(--slate-200);
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            border-color: var(--toyota-red);
+            box-shadow: 0 0 0 4px rgba(193, 39, 45, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: var(--slate-300);
+        }
+
+        .form-submit {
+            width: 100%;
+            background: var(--toyota-red);
+            color: white;
+            padding: 1rem;
+            border-radius: 1rem;
+            font-weight: 900;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 15px rgba(193, 39, 45, 0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .form-submit:hover {
+            background: #a71f24;
+            transform: translateY(-0.25rem);
+        }
+
+        .form-submit:active {
+            transform: scale(0.95);
+        }
+
+        .form-submit:disabled {
+            opacity: 0.5;
+        }
+
+        .form-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0 0.5rem;
+        }
+
+        .form-checkbox input {
+            accent-color: var(--toyota-red);
+            cursor: pointer;
+        }
+
+        .form-checkbox-text {
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--slate-400);
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        /* Location Section */
+        .location-section {
+            padding: 3rem 1rem;
+        }
+
+        .location-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 1024px) {
+            .location-container {
+                flex-direction: row;
+                gap: 1.5rem;
+            }
+        }
+
+        .location-map {
+            flex: 0 0 66.666%;
+            background: white;
+            border-radius: 3rem;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            border: 1px solid white;
+            height: 400px;
+            position: relative;
+        }
+
+        .location-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(100%);
+        }
+
+        .location-info {
+            flex: 0 0 33.333%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .location-card {
+            background: var(--slate-900);
+            border-radius: 3rem;
+            padding: 2.5rem;
+            color: white;
+            flex-grow: 1;
+            border: 1px solid var(--slate-800);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .location-card-title {
+            font-size: 1.875rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            margin-bottom: 2rem;
+        }
+
+        .location-card-section {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .location-card-icon {
+            color: var(--toyota-red);
+            margin-top: 0.25rem;
+            flex-shrink: 0;
+        }
+
+        .location-card-content {
+            flex: 1;
+        }
+
+        .location-card-label {
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--slate-500);
+            margin-bottom: 0.25rem;
+        }
+
+        .location-card-value {
+            font-size: 0.875rem;
+            font-weight: 700;
+        }
+
+        .location-card-button {
+            width: 100%;
+            background: white;
+            color: var(--slate-900);
+            padding: 1rem;
+            border-radius: 1rem;
+            font-weight: 900;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.125rem;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+            margin-top: 2.5rem;
+        }
+
+        .location-card-button:hover {
+            background: var(--toyota-red);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: #020617;
+            color: white;
+            padding-top: 5rem;
+            padding-bottom: 2.5rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .footer-logo img {
+            height: 3rem;
+            filter: brightness(0) invert(1);
+        }
+
+        .footer-text {
+            color: var(--slate-400);
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social-link {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social-link:hover {
+            background: var(--toyota-red);
+        }
+
+        .footer-heading {
+            font-size: 1.125rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            letter-spacing: 0.125rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-link {
+            color: var(--slate-400);
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--toyota-red);
+        }
+
+        .footer-contact {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--slate-400);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-contact:hover {
+            color: white;
+        }
+
+        .footer-contact i {
+            color: var(--toyota-red);
+        }
+
+        .footer-divider {
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .footer-divider {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+
+        .footer-copyright {
+            color: var(--slate-500);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Sticky CTA */
+        .sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 40;
+            display: flex;
+            height: 4rem;
+            background: white;
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (min-width: 768px) {
+            .sticky-cta {
+                display: none;
+            }
+        }
+
+        .sticky-cta-btn {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .sticky-cta-btn.whatsapp {
+            background: #25d366;
+            flex: 1;
+        }
+
+        .sticky-cta-btn.enquire {
+            background: var(--toyota-red);
+            flex: 1.5;
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sticky-cta-btn.call {
+            background: var(--slate-900);
+            flex: 1;
+        }
+
+        .sticky-cta-btn i {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            position: relative;
+            background: white;
+            width: 100%;
+            max-width: 32rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            animation: slideUp 0.3s ease-out forwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background: var(--slate-100);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--slate-500);
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--slate-200);
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 2rem 2rem 0 2rem;
+        }
+
+        .modal-title {
+            font-size: 1.875rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+        }
+
+        .modal-subtitle {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--slate-500);
+            letter-spacing: 0.05em;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        /* Success State */
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .form-success.active {
+            display: block;
+        }
+
+        .success-icon {
+            width: 4rem;
+            height: 4rem;
+            background: #22c55e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            box-shadow: 0 4px 6px rgba(34, 197, 94, 0.2);
+        }
+
+        .success-icon i {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .success-title {
+            font-size: 1.25rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .success-text {
+            color: var(--slate-500);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .success-back-btn {
+            background: none;
+            border: none;
+            font-size: 12px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--toyota-red);
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            body {
+                padding-bottom: 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav>
+        <div class="container">
+            <div class="navbar-content">
+                <div class="navbar-logo">
+                    <a href="#">
+                        <img src="https://www.galaxytoyota.in/public/storage/546/logo1.png" alt="Galaxy">
+                    </a>
+                </div>
+
+                <div class="navbar-links">
+                    <a href="#models">Models</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#location">Location</a>
+                </div>
+
+                <div class="navbar-right">
+                    <div class="navbar-helpdesk">
+                        <div class="navbar-helpdesk-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <span class="navbar-helpdesk-text">Helpdesk</span>
+                    </div>
+                    <button class="btn-contact" onclick="openEnquiry()">Contact VIP</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-card">
+                    <div class="hero-header">
+                        <div class="hero-badge">
+                            <span class="hero-badge-dot"></span>
+                            <span class="hero-badge-text">Live Offers At Lajpat Nagar</span>
+                        </div>
+
+                        <h1 class="hero-title">
+                            The Complete <br/>
+                            <span class="hero-title-highlight">Toyota Legacy</span>
+                        </h1>
+
+                        <p class="hero-subtitle">
+                            From the legendary Fortuner to the innovative Hycross. Explore the full range of perfection at South Delhi's premier hub.
+                        </p>
+
+                        <div class="hero-buttons">
+                            <button class="btn-primary" onclick="openEnquiry()">Enquire Now</button>
+                            <a href="#models" class="btn-secondary">Browse Models</a>
+                        </div>
+                    </div>
+
+                    <div class="hero-image">
+                        <img src="https://www.galaxytoyota.in/public/storage/468/Mobile-Innova-Banner.png" alt="Toyota Lineup" 
+                             onerror="this.src='https://images.unsplash.com/photo-1616422285623-13ff0167c958?auto=format&fit=crop&q=80&w=2000'">
+                    </div>
+
+                    <div class="hero-features">
+                        <div class="hero-avatars">
+                            <div class="hero-avatar">
+                                <img src="https://i.pravatar.cc/100?img=11" alt="user">
+                            </div>
+                            <div class="hero-avatar">
+                                <img src="https://i.pravatar.cc/100?img=12" alt="user">
+                            </div>
+                            <div class="hero-avatar">
+                                <img src="https://i.pravatar.cc/100?img=13" alt="user">
+                            </div>
+                        </div>
+                        <div class="hero-rating">
+                            <div class="hero-rating-label">Customer Reviews</div>
+                            <div class="hero-rating-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="hero-rating-score">4.9/5</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Models Section -->
+        <section id="models" class="models-section">
+            <div class="container">
+                <div class="models-header-content">
+                    <div class="models-header-top">
+                        <div class="models-title-section">
+                            <h2 class="models-title">
+                                Lajpat Nagar <br/>
+                                <span class="hero-title-highlight">Exclusive Fleet</span>
+                            </h2>
+                            <p class="models-subtitle">
+                                Premium inventory updated daily. Visit us for a personalized walk-through of these masterpieces.
+                            </p>
+                        </div>
+                        <div class="models-filters">
+                            <button class="filter-btn" title="Filter">
+                                <i class="fas fa-filter"></i>
+                            </button>
+                            <button class="filter-btn" title="Sort">
+                                <i class="fas fa-sort"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="models-grid" id="modelsGrid">
+                        <!-- Models will be inserted here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="why-section">
+            <div class="container">
+                <div class="why-card">
+                    <div class="why-gradient"></div>
+                    <div class="why-content">
+                        <div class="why-left">
+                            <h3 class="why-title">
+                                The Galaxy <br/>
+                                <span class="why-title-highlight">Advantage</span>
+                            </h3>
+                            <div class="why-grid">
+                                <div class="why-item">
+                                    <i class="fas fa-award why-item-icon"></i>
+                                    <p class="why-item-title">25+ Yrs Legacy</p>
+                                    <p class="why-item-subtitle">Trust</p>
+                                </div>
+                                <div class="why-item">
+                                    <i class="fas fa-map-marked-alt why-item-icon"></i>
+                                    <p class="why-item-title">5 Service Hubs</p>
+                                    <p class="why-item-subtitle">Network</p>
+                                </div>
+                                <div class="why-item">
+                                    <i class="fas fa-shipping-fast why-item-icon"></i>
+                                    <p class="why-item-title">Express Deliver</p>
+                                    <p class="why-item-subtitle">Speed</p>
+                                </div>
+                                <div class="why-item">
+                                    <i class="fas fa-coins why-item-icon"></i>
+                                    <p class="why-item-title">VIP Financing</p>
+                                    <p class="why-item-subtitle">Finance</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="why-right">
+                            <h4 class="why-right-title">Quick Connect</h4>
+                            <p class="why-right-text">Need instant help? Talk to our relationship manager at Lajpat Nagar now.</p>
+                            <a href="tel:+919582940202" class="quick-connect-link">
+                                <div class="quick-connect-info">
+                                    <div class="quick-connect-icon">
+                                        <i class="fas fa-phone-alt"></i>
+                                    </div>
+                                    <span class="quick-connect-text">+91 9582940202</span>
+                                </div>
+                                <i class="fas fa-arrow-right quick-connect-arrow"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="experience-section">
+            <div class="container">
+                <div class="experience-container">
+                    <div class="experience-left">
+                        <span class="experience-label">Inside Galaxy</span>
+                        <h2 class="experience-title">
+                            Premium <br/>
+                            <span class="experience-title-light">Touch</span>
+                        </h2>
+                        <p class="experience-text">
+                            More than just a showroom. It's a luxury lounge where your automotive dreams take shape with precision.
+                        </p>
+                        <div class="experience-feature">
+                            <div class="experience-feature-inner">
+                                <div class="experience-feature-icon">
+                                    <i class="fas fa-mug-hot"></i>
+                                </div>
+                                <div class="experience-feature-text">
+                                    <p class="experience-feature-title">VIP Lounge</p>
+                                    <p class="experience-feature-subtitle">Premium Coffee & Snacks</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="experience-right">
+                        <div class="experience-image-large">
+                            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80&w=800" alt="Detail">
+                            <div class="experience-overlay">
+                                <h4 class="experience-overlay-title">Precision Craft</h4>
+                                <p class="experience-overlay-subtitle">Japanese Engineering</p>
+                            </div>
+                        </div>
+
+                        <div class="experience-column">
+                            <div class="experience-box">
+                                <i class="fas fa-bolt experience-box-icon"></i>
+                                <h4 class="experience-box-title">Hybrid <br/>Future</h4>
+                                <div class="experience-box-feature">
+                                    <span class="experience-box-dot"></span>
+                                    <span>Self-Charging Gen 5</span>
+                                </div>
+                            </div>
+                            <div class="experience-video-box">
+                                <img src="https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&q=80&w=800" alt="SUV">
+                                <div class="experience-play-btn">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enquiry Section -->
+        <section id="enquire" class="enquiry-section">
+            <div class="container">
+                <div class="enquiry-card">
+                    <div class="enquiry-grid">
+                        <div class="enquiry-left">
+                            <span class="enquiry-label">Lead The Way</span>
+                            <h2 class="enquiry-title">
+                                Ready to <br/>
+                                <span class="enquiry-title-highlight">Start Your</span> <br/>
+                                Journey?
+                            </h2>
+                            <p class="enquiry-text">
+                                Our luxury consultants are here to guide you through the seamless Toyota acquisition process.
+                            </p>
+                            <div class="enquiry-benefits">
+                                <div class="enquiry-benefit">
+                                    <div class="enquiry-benefit-check">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <span class="enquiry-benefit-text">Instant Finance Approval</span>
+                                </div>
+                                <div class="enquiry-benefit">
+                                    <div class="enquiry-benefit-check">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <span class="enquiry-benefit-text">Paperless Documentation</span>
+                                </div>
+                                <div class="enquiry-benefit">
+                                    <div class="enquiry-benefit-check">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <span class="enquiry-benefit-text">Hassle-free Exchange</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="enquiry-right">
+                            <div class="enquiry-form-container">
+                                <form id="enquiryForm" class="enquiry-form">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Name</label>
+                                            <input type="text" name="name" placeholder="Full Name" class="form-input" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Phone</label>
+                                            <input type="tel" name="mobile" placeholder="10-digit number" pattern="[0-9]{10}" class="form-input" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Select Car</label>
+                                            <select name="model" class="form-select" required>
+                                                <option value="">Choose Model</option>
+                                                <option value="Glanza">Glanza</option>
+                                                <option value="Rumion">Rumion</option>
+                                                <option value="Urban Cruiser Hyryder">Urban Cruiser Hyryder</option>
+                                                <option value="Innova Hycross">Innova Hycross</option>
+                                                <option value="Fortuner">Fortuner</option>
+                                                <option value="Hilux">Hilux</option>
+                                                <option value="Camry Hybrid">Camry Hybrid</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Timeline</label>
+                                            <select name="buying_timeline" class="form-select" required>
+                                                <option value="">How soon?</option>
+                                                <option value="This Month">This Month</option>
+                                                <option value="Next Month">Next Month</option>
+                                                <option value="Within 3 Months">Within 3 Months</option>
+                                                <option value="Open to Offers">Open to Offers</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="form-submit">
+                                        <span>Send Enquiry</span>
+                                    </button>
+
+                                    <div class="form-checkbox">
+                                        <input type="checkbox" name="agreed" checked required>
+                                        <span class="form-checkbox-text">I agree to the terms and privacy policy of Galaxy Toyota.</span>
+                                    </div>
+                                </form>
+
+                                <div class="form-success" id="formSuccess">
+                                    <div class="success-icon">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                    <h3 class="success-title">Success!</h3>
+                                    <p class="success-text">Our expert will call you shortly.</p>
+                                    <button class="success-back-btn" onclick="resetForm()">Go Back</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location Section -->
+        <section id="location" class="location-section">
+            <div class="container">
+                <div class="location-container">
+                    <div class="location-map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3504.1592343356588!2d77.23313567549832!3d28.564980775701695!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce38154ef1f99%3A0x357454fac62137ce!2sGalaxy%20Toyota%20Showroom!5e0!3m2!1sen!2sin!4v1732255293053!5m2!1sen!2sin"></iframe>
+                    </div>
+                    <div class="location-info">
+                        <div class="location-card">
+                            <h3 class="location-card-title">Find Your <br/><span style="color: var(--toyota-red);">Toyota Home</span></h3>
+                            <div class="location-card-section">
+                                <i class="fas fa-map-marker-alt location-card-icon"></i>
+                                <div class="location-card-content">
+                                    <p class="location-card-label">Location</p>
+                                    <p class="location-card-value">E-1, Ring Rd, Block E, Lajpat Nagar III, New Delhi 110024</p>
+                                </div>
+                            </div>
+                            <div class="location-card-section">
+                                <i class="fas fa-clock location-card-icon"></i>
+                                <div class="location-card-content">
+                                    <p class="location-card-label">Open Today</p>
+                                    <p class="location-card-value">10:00 AM — 07:30 PM</p>
+                                </div>
+                            </div>
+                            <button class="location-card-button" onclick="openDirections()">
+                                <i class="fas fa-directions"></i>
+                                <span>Get Directions</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <img src="https://www.galaxytoyota.in/public/storage/546/logo1.png" alt="Galaxy Toyota">
+                    </div>
+                    <p class="footer-text">
+                        Leading authorized Toyota car dealers in Delhi & NCR since 1996. Committed to delivering perfection and customer delight in every interaction.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="#" class="footer-social-link" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="footer-social-link" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="footer-social-link" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="footer-social-link" title="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="#models" class="footer-link">Car Models</a>
+                        <a href="#experience" class="footer-link">Experience Center</a>
+                        <a href="#location" class="footer-link">Our Showrooms</a>
+                        <a href="#enquire" class="footer-link">Book Service</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-heading">Support</h4>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Privacy Policy</a>
+                        <a href="#" class="footer-link">Terms & Conditions</a>
+                        <a href="#" class="footer-link">Disclaimer</a>
+                        <a href="#" class="footer-link">Sitemap</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4 class="footer-heading">Contact</h4>
+                    <a href="tel:+919582940202" class="footer-contact">
+                        <i class="fas fa-phone-alt"></i>
+                        +91 9582940202
+                    </a>
+                    <a href="mailto:info@galaxytoyota.in" class="footer-contact">
+                        <i class="fas fa-envelope"></i>
+                        info@galaxytoyota.in
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-divider">
+                <p class="footer-copyright">&copy; 2025 Galaxy Toyota. All Rights Reserved.</p>
+                <p class="footer-copyright">Powered by Galaxy Digital</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky CTA (Mobile) -->
+    <div class="sticky-cta">
+        <a href="https://api.whatsapp.com/send?phone=919643100263" class="sticky-cta-btn whatsapp" title="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+            <span>WhatsApp</span>
+        </a>
+        <button class="sticky-cta-btn enquire" onclick="openEnquiry()" title="Enquire Now">
+            <i class="fas fa-envelope"></i>
+            <span>Enquire</span>
+        </button>
+        <a href="tel:+919582940202" class="sticky-cta-btn call" title="Call">
+            <i class="fas fa-phone-alt"></i>
+            <span>Call</span>
+        </a>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="enquiryModal">
+        <div class="modal-backdrop" onclick="closeEnquiry()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeEnquiry()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body">
+                <div class="modal-header">
+                    <h2 class="modal-title">VIP Enquiry</h2>
+                    <p class="modal-subtitle">Galaxy Toyota Lajpat Nagar</p>
+                </div>
+                <form id="modalEnquiryForm" class="enquiry-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Name</label>
+                            <input type="text" name="name" placeholder="Full Name" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" name="mobile" placeholder="10-digit number" pattern="[0-9]{10}" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Select Car</label>
+                            <select name="model" class="form-select" required>
+                                <option value="">Choose Model</option>
+                                <option value="Glanza">Glanza</option>
+                                <option value="Rumion">Rumion</option>
+                                <option value="Urban Cruiser Hyryder">Urban Cruiser Hyryder</option>
+                                <option value="Innova Hycross">Innova Hycross</option>
+                                <option value="Fortuner">Fortuner</option>
+                                <option value="Hilux">Hilux</option>
+                                <option value="Camry Hybrid">Camry Hybrid</option>
+                                <option value="Camry Hybrid">Camry Hybrid</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Timeline</label>
+                            <select name="buying_timeline" class="form-select" required>
+                                <option value="">How soon?</option>
+                                <option value="This Month">This Month</option>
+                                <option value="Next Month">Next Month</option>
+                                <option value="Within 3 Months">Within 3 Months</option>
+                                <option value="Open to Offers">Open to Offers</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="form-submit">
+                        <span>Send Enquiry</span>
+                    </button>
+
+                    <div class="form-checkbox">
+                        <input type="checkbox" name="agreed" checked required>
+                        <span class="form-checkbox-text">I agree to the terms and privacy policy of Galaxy Toyota.</span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Car Models Data
+        const CAR_MODELS = [
+            {
+                id: 'glanza',
+                name: 'Glanza',
+                price: '₹ 6.86 Lakh*',
+                image: 'https://images.unsplash.com/photo-1621236304191-030f80782353?auto=format&fit=crop&q=80&w=800',
+                category: 'Hatchback'
+            },
+            {
+                id: 'rumion',
+                name: 'Rumion',
+                price: '₹ 10.44 Lakh*',
+                image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80&w=800',
+                category: 'MPV'
+            },
+            {
+                id: 'hyryder',
+                name: 'Urban Cruiser Hyryder',
+                price: '₹ 11.14 Lakh*',
+                image: 'https://images.unsplash.com/photo-1616422285623-13ff0167c958?auto=format&fit=crop&q=80&w=800',
+                category: 'SUV'
+            },
+            {
+                id: 'hycross',
+                name: 'Innova Hycross',
+                price: '₹ 19.77 Lakh*',
+                image: 'https://images.unsplash.com/photo-1606148301538-4682a201202a?auto=format&fit=crop&q=80&w=800',
+                category: 'Premium MPV'
+            },
+            {
+                id: 'fortuner',
+                name: 'Fortuner',
+                price: '₹ 33.43 Lakh*',
+                image: 'https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&q=80&w=800',
+                category: 'Legendary SUV'
+            },
+            {
+                id: 'hilux',
+                name: 'Hilux',
+                price: '₹ 30.40 Lakh*',
+                image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=800',
+                category: 'Lifestyle Pickup'
+            },
+            {
+                id: 'camry',
+                name: 'Camry Hybrid',
+                price: '₹ 46.17 Lakh*',
+                image: 'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&q=80&w=800',
+                category: 'Luxury Sedan'
+            }
+        ];
+
+        // Initialize Models Grid
+        function initModelsGrid() {
+            const modelsGrid = document.getElementById('modelsGrid');
+            modelsGrid.innerHTML = CAR_MODELS.map(car => `
+                <div class="model-card">
+                    <div class="model-image-container">
+                        <img src="${car.image}" alt="${car.name}">
+                        <div class="model-image-actions">
+                            <span class="model-category-badge">${car.category}</span>
+                            <button class="model-360-btn" title="Interactive 360 View">
+                                <i class="fas fa-arrows-spin"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="model-info">
+                        <div>
+                            <h3 class="model-name">${car.name}</h3>
+                            <p class="model-price">${car.price}</p>
+                        </div>
+                        <div class="model-actions">
+                            <button class="btn-learn-more" onclick="openEnquiry()">Learn More</button>
+                            <button class="btn-vr" title="360 View">
+                                <i class="fas fa-vr-cardboard"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Modal Functions
+        function openEnquiry() {
+            document.getElementById('enquiryModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeEnquiry() {
+            document.getElementById('enquiryModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Form Functions
+        function resetForm() {
+            const form = document.getElementById('enquiryForm');
+            form.style.display = 'block';
+            document.getElementById('formSuccess').classList.remove('active');
+            form.reset();
+        }
+
+        // Navbar Scroll Effect
+        function handleNavbarScroll() {
+            const navbar = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        }
+
+        window.addEventListener('scroll', handleNavbarScroll);
+
+        // Form Submission
+        document.getElementById('enquiryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const submitBtn = this.querySelector('.form-submit');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i>';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                this.style.display = 'none';
+                document.getElementById('formSuccess').classList.add('active');
+            }, 1500);
+        });
+
+        document.getElementById('modalEnquiryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const submitBtn = this.querySelector('.form-submit');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i>';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                closeEnquiry();
+                this.reset();
+            }, 1500);
+        });
+
+        // Direction Function
+        function openDirections() {
+            window.open('https://maps.google.com', '_blank');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('enquiryModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeEnquiry();
+            }
+        });
+
+        // Initialize on load
+        window.addEventListener('load', function() {
+            initModelsGrid();
+        });
+    </script>
+</body>
+</html>
